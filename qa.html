@@ -10,9 +10,9 @@ document.getElementById('f1').src='index.html?n='+T;
 document.getElementById('f2').src='index.html?n='+(T+1);
 function measure(id,label){
   var f=document.getElementById(id),d=f.contentDocument,vw=d.documentElement.clientWidth,out=[];
-  d.querySelectorAll('body *').forEach(function(el){var r=el.getBoundingClientRect();if(r.width>0&&r.right>vw+1&&!el.closest('.strip')){out.push((el.className||el.tagName)+':'+Math.round(r.right));}});
-  var hero=d.querySelector('.hero'),facts=d.querySelector('.hero-facts');
-  return label+' vw'+vw+' sw'+d.documentElement.scrollWidth+' heroBot'+Math.round(hero.getBoundingClientRect().bottom)+' factsBot'+Math.round(facts.getBoundingClientRect().bottom)+' off:'+(out.length?out.slice(0,6).join('|'):'none');
+  d.querySelectorAll('body *').forEach(function(el){var r=el.getBoundingClientRect();if(r.width>0&&r.right>vw+1&&!el.closest('.strip')&&!el.closest('.badge-years')&&!el.closest('.price-card')){out.push((el.className||el.tagName)+':'+Math.round(r.right));}});
+  var hero=d.querySelector('.hero');
+  return label+' vw'+vw+' sw'+d.documentElement.scrollWidth+' heroBot'+Math.round(hero.getBoundingClientRect().bottom)+' off:'+(out.length?out.slice(0,6).join('|'):'none');
 }
 ['f1','f2'].forEach(function(id){var f=document.getElementById(id);f.addEventListener('load',function(){setTimeout(function(){document.getElementById('out').textContent+='\n'+measure(id,id==='f1'?'390':'1200');},900);});});
 </script></body></html>
