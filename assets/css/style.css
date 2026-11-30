@@ -265,3 +265,9 @@ section[id]{scroll-margin-top:96px}
   .sec{padding:52px 0}
   .hero h1{font-size:30px}
 }
+
+/* inline-grid helpers on narrow screens */
+@media (max-width:860px){
+  .contact-grid{grid-template-columns:1fr !important}
+  .split-note{grid-template-columns:1fr !important}
+}
