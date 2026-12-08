@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://99sitefast-ai.github.io/semyachistovy/sitemap.xml
+Sitemap: https://semyachistovy.by/sitemap.xml
